@@ -330,9 +330,20 @@ body.paged footer { display: none; }
 .chapter[data-part="6"] { --accent: var(--p6); }
 .parts a[data-part="6"].on { background: var(--p6); }
 
-/* 휴대폰: 상단 단추가 화면 밖으로 나가지 않게 */
+/* 휴대폰: 상단 단추는 둘째 줄에 모두 보이게 */
 @media (max-width: 560px) {
-  .topbar-in { gap: 6px; padding: 0 10px; }
-  .parts { min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 0; }
-  .parts a { flex: none; white-space: nowrap; padding: 8px 5px; font-size: 12px; }
+  html { scroll-padding-top: 100px; }
+  .topbar-in { height: auto; flex-wrap: wrap; gap: 4px 8px; padding: 6px 10px; }
+  .parts { flex-basis: 100%; margin: 0; justify-content: space-between; gap: 0; }
+  .parts a { flex: none; white-space: nowrap; padding: 6px 7px; font-size: 13px; }
+}
+
+/* 인쇄: 보고 있는 장만, 움직임 없이 */
+@media print {
+  .topbar, .toc, .toc-shade, .pager, .resume { display: none !important; }
+  body { background: #fff; }
+  .layout { display: block; }
+  .reveal, .fig, .chapter { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .chapter { box-shadow: none; }
+  .fig { break-inside: avoid; }
 }

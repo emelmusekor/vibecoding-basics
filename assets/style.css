@@ -329,3 +329,10 @@ body.paged footer { display: none; }
 .part-head[data-part="6"] { background: var(--p6); }
 .chapter[data-part="6"] { --accent: var(--p6); }
 .parts a[data-part="6"].on { background: var(--p6); }
+
+/* 휴대폰: 상단 단추가 화면 밖으로 나가지 않게 */
+@media (max-width: 560px) {
+  .topbar-in { gap: 6px; padding: 0 10px; }
+  .parts { min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 0; }
+  .parts a { flex: none; white-space: nowrap; padding: 8px 5px; font-size: 12px; }
+}

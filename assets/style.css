@@ -347,3 +347,5 @@ body.paged footer { display: none; }
   .chapter { box-shadow: none; }
   .fig { break-inside: avoid; }
 }
+
+@media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
